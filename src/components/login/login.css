@@ -1,0 +1,302 @@
+/* =========================
+   PAGE BACKGROUND
+========================= */
+.login-page {
+  height: 100vh;
+  width: 100vw;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 6%;
+
+  position: relative;
+}
+
+
+/* =========================
+   GLASS CARD (FIXED)
+========================= */
+.login-card {
+  width: 350px;
+
+  /* ❌ REMOVE forced height */
+  min-height: unset;
+
+  background: rgba(0, 0, 0, 0.09);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(2px);
+
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 42px;
+
+  padding: 30px 36px; /* ⬅️ tighter padding */
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+
+  /* ❌ REMOVE center */
+  justify-content: flex-start;
+}
+
+/* =========================
+   LOGO POSITION
+========================= */
+.logo {
+  display: flex;
+  justify-content: center;
+  margin-top:10px;
+  margin-bottom: 10px; /* was too large */
+}
+
+.logo img {
+  height: 120px; /* ⬅️ smaller, cleaner */
+}
+
+/* =========================
+   HEADINGS (MATCHED)
+========================= */
+.login-card h1 {
+  font-size: 2.0rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 4px;
+  margin-top: 15px;
+}
+
+.login-card h4 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.login-card span {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 18px; /* ⬅️ reduced */
+}
+
+/* =========================
+   FORM
+========================= */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* =========================
+   INPUTS (FIXED)
+========================= */
+
+/* =========================
+   INPUTS — FORCE OVERRIDE
+========================= */
+/* =========================
+   INPUTS (FINAL – CLEAN)
+========================= */
+.login-card .login-form input {
+  all: unset;
+
+  display: block;
+  width: 100%;
+
+  border-bottom: 1.2px solid rgba(255, 255, 255, 0.85);
+
+  padding: 6px 0;
+  margin-top: 6px;
+
+  font-size: 17px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.login-card .login-form input:focus {
+  border-bottom-color: #ffffff;
+}
+
+/* =========================
+   FLOATING LABELS
+========================= */
+.float-field {
+  position: relative;
+  margin-top: 26px; /* room for the label when it floats up */
+}
+
+.float-field label {
+  position: absolute;
+  left: 0;
+  top: 12px; /* resting: inside the field, on the line */
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none; /* clicks go through to the input */
+  transition: top 0.25s ease, font-size 0.25s ease, color 0.25s ease;
+}
+
+/* Float up: on hover, while typing, or when the field has a value */
+.float-field:hover label,
+.float-field input:focus + label,
+.float-field input:not(:placeholder-shown) + label {
+  top: -14px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.input-label {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 14px;
+}
+/* =========================
+   PASSWORD FIELD
+========================= */
+.password-field {
+  position: relative;
+}
+
+.password-field span {
+  position: absolute;
+  right: 0;
+  top: 65%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.90);
+  cursor: pointer;
+}
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+.forgot-password {
+  margin-top: 6px;
+  font-size: 15px;
+  opacity: 0.85;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.back-to-login {
+  margin-top: 14px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* =========================
+   BUTTON (MATCHED)
+========================= */
+.login-button {
+  margin-top: 22px;
+  padding: 14px;
+
+  width: 100%;
+  border-radius: 30px;
+  border: none;
+
+  background: linear-gradient(
+    120deg,
+    #013464 0%,
+    #0096BF 50%,
+    #013464 100%
+  );
+  background-size: 200% 100%;
+  background-position: left;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: 
+    background-position 0.6s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-button:hover {
+  background-position: center;
+  transform: translateY(-2px);
+
+  box-shadow: 
+    0 10px 24px rgba(10, 64, 39, 0.35),
+    inset 0 0 0 rgba(255, 255, 255, 0);
+}
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(10, 64, 39, 0.3);
+}
+
+/* =========================
+   ERROR
+========================= */
+.error-message {
+  font-size: 12px;
+  color: #ffdada;
+  text-align: center;
+}
+
+/* =========================
+   FOOTER (MATCHED)
+========================= */
+.login-footer {
+  position: absolute;
+  bottom: 18px;
+  right: 26px;
+  font-size: 12px;
+  opacity: 0.75;
+  color: white;
+}
+
+/* =========================
+   MOBILE (ALIGNED)
+========================= */
+@media (max-width: 768px) {
+  .login-page {
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .login-card {
+    width: 92%;
+    padding: 36px 24px;
+    border-radius: 34px;
+  }
+
+  .login-footer {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+.loader-overlay {
+  position: fixed;           /* 🔥 THIS IS THE KEY */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.55); /* dim background */
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999; /* above everything */
+}
+
+.loader-overlay p {
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}

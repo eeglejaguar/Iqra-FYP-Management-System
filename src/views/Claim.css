@@ -1,0 +1,63 @@
+/* Basic styling for the page */
+.insurance-page {
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  /* box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); */
+}
+
+.insurance-page .title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #013464;
+  margin-bottom: 20px;
+}
+
+.criteria-table .criteria-header {
+  background-color: #0096bf;
+  color: white;
+  font-weight: bold;
+}
+
+.criteria-table .criteria-row {
+  cursor: pointer;
+}
+
+.criteria-table .criteria-row:hover {
+  background-color: white;
+}
+
+.criteria-table .criteria-actions {
+  display: flex;
+  justify-content: space-around;
+}
+.status-badge {
+  padding: 4px 8px; /* Adjust padding for consistency */
+  border-radius: 16px; /* Maintain rounded corners */
+  text-align: center;
+  font-size: 10px; /* Slightly increased font size */
+  display: inline-block;
+  font-weight: 600; /* Bold for emphasis */
+  text-transform: capitalize; /* Keep the text as it is */
+  border: 1px solid #ddd; /* Subtle border for all badges */
+  width: 90px; /* Fixed width for all badges */
+  margin: 0 auto; /* Center-align the badges */
+}
+
+.status-badge.approved {
+  background-color: #c8e6c9; /* Light green */
+  color: #4caf50; /* Darker green text */
+  border-color: #4caf50; /* Match border to background */
+}
+
+.status-badge.pending {
+  background-color: #fff9c4; /* Light yellow */
+  color: #ffeb3b; /* Darker yellow text */
+  border-color: #ffeb3b; /* Match border to background */
+}
+
+.status-badge.rejected {
+  background-color: #ffccbc; /* Light red */
+  color: #f44336; /* Darker red text */
+  border-color: #f44336; /* Match border to background */
+}

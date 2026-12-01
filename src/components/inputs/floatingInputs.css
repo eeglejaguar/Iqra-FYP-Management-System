@@ -1,0 +1,50 @@
+.floating-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.floating-wrapper label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #888;
+    background: white;
+    padding: 0 6px;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.floating-wrapper.active label {
+    top: -8px;
+    font-size: 11px;
+    color: #1677ff;
+}
+
+.floating-wrapper .ant-input,
+.floating-wrapper .ant-input-number,
+.floating-wrapper .ant-picker,
+.floating-wrapper .ant-select-selector {
+    height: 44px !important;
+    padding-top: 14px !important;
+}
+
+.floating-wrapper .ant-picker {
+    padding-top: 10px !important;
+}
+
+.floating-wrapper .ant-select-selector {
+    padding-top: 8px !important;
+    align-items: center !important;
+}
+
+.floating-wrapper textarea.ant-input {
+    height: auto !important;
+    padding-top: 18px !important;
+}
+
+.floating-wrapper .ant-select {
+    height: 2.6rem;
+}

@@ -1,0 +1,20 @@
+.companies-page {
+  padding: 18px;
+  background: white;
+  min-height: 100vh;
+}
+.invoice-details {
+  font-size: 16px;
+  color: #333;
+}
+
+.invoice-details p {
+  margin: 10px 0;
+}
+
+.modal-footer .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+

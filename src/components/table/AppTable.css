@@ -1,0 +1,282 @@
+.apptable-card{
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 10px 24px rgba(22, 49, 89, 0.3);
+  padding:16px 16px 10px;
+}
+
+.apptable-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:4px 4px 12px;
+}
+
+.apptable-title{
+  margin:0;
+  font-size:20px;
+  letter-spacing:.6px;
+  /* font-weight:700; */
+  color:#013464;
+  text-transform:uppercase;
+}
+
+.apptable-tools{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.apptable-search{
+  position:relative;
+  width:280px;
+  height:36px;
+  border-radius:999px;
+  background:#f3f7ff;
+  border:1px solid rgba(20, 70, 160, 0.12);
+  display:flex;
+  align-items:center;
+  padding:0 12px 0 38px;
+}
+
+.apptable-searchIcon{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#93a4bd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.apptable-search input{
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-size:12px;
+  color:#2b3b55;
+}
+
+.apptable-search input::placeholder{
+  color:#98a9c3;
+}
+
+.apptable-createBtn{
+  height:36px;
+  border:none;
+  cursor:pointer;
+  padding:0 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background:linear-gradient(90deg, #013464, #0096BF);
+  box-shadow:0 4px 14px rgba(11, 102, 214, .18);
+  transition:transform .18s ease, filter .35s ease, box-shadow .35s ease;
+}
+
+.apptable-createBtn:hover{
+  filter:saturate(1.08) brightness(1.02);
+  box-shadow:0 14px 22px rgba(11, 102, 214, .24);
+  transform:translateY(-1px);
+}
+
+.apptable-createBtn:active{
+  transform:translateY(0);
+}
+
+.apptable-tableWrap{
+  width:100%;
+  overflow:auto;
+  border-radius:14px;
+}
+
+.apptable-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+}
+
+.apptable-table thead th{
+  text-align:left;
+  font-size:13px;
+  font-weight:700;
+  color:#0096BF;
+  padding:12px 10px;
+  background:#fff;
+  position:sticky;
+  top:0;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+  z-index:1;
+}
+
+.apptable-table tbody td{
+  font-size:13px;
+  color:#4b586a;
+  padding:12px 10px;
+  border-top:1px solid rgba(15, 70, 160, 0.08);
+  
+  white-space:nowrap;
+}
+
+.apptable-table tbody tr:hover{
+  background:rgba(243, 247, 255, 0.7);
+}
+
+.apptable-empty{
+  text-align:center;
+  padding:18px 10px !important;
+  color:#8fa2be !important;
+}
+
+/* Toggle like screenshot */
+.apptable-switch{
+  position:relative;
+  display:inline-block;
+  width:28px;
+  height:14px;
+}
+.apptable-switch input{ display:none; }
+.apptable-slider{
+  position:absolute;
+  cursor:pointer;
+  inset:0;
+  background:#dbe6f7;
+  border-radius:999px;
+  transition:all .2s ease;
+}
+.apptable-slider:before{
+  content:"";
+  position:absolute;
+  height:10px;
+  width:10px;
+  left:2px;
+  top:2px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  transition:all .2s ease;
+}
+.apptable-switch input:checked + .apptable-slider{
+  background:linear-gradient(90deg, #013464, #0096BF);
+}
+.apptable-switch input:checked + .apptable-slider:before{
+  transform:translateX(14px);
+}
+
+/* Action icons */
+.apptable-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+
+.apptable-iconBtn{
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  padding:0;
+  color:#0096BF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .15s ease, opacity .2s ease;
+}
+.apptable-iconBtn:hover{
+  opacity:.9;
+  transform:translateY(-1px);
+}
+
+/* Pagination bottom right */
+.apptable-pagination{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  padding:10px 6px 2px;
+}
+.apptable-pageBtn{
+  width: 30px;          /* same width */
+  height: 30px;         /* same height */
+  min-width: 30px;      /* prevent shrinking */
+  min-height: 30px;
+  border-radius: 50%;   /* makes it perfect circle */
+  padding: 0;           /* remove extra padding */
+  
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(90deg, #013464, #0096BF);
+  color: #fff;
+  font-size: 18px;
+  box-shadow: 0 10px 18px rgba(11, 102, 214, .18);
+  transition: all .3s ease;
+}
+/* .apptable-pageBtn{
+  width:5px;
+  height:28px;
+  border:none;
+  cursor:pointer;
+  border-radius:100%;
+  background:linear-gradient(90deg, #013464, #0096BF);
+  color:#fff;
+  font-size:18px;
+  line-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 25px rgba(1, 52, 100, 0.3);
+  transition:transform .18s ease, filter .35s ease;
+} */
+.apptable-pageBtn:hover{
+  filter:brightness(1.05);
+  transform:translateY(-1px);
+}
+
+.apptable-pagePill{
+  width:32px;
+  height:32px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(90deg, #013464, #0096BF);
+  box-shadow:0 10px 25px rgba(1, 52, 100, 0.3);
+  font-size:12px;
+}
+.apptable-filterBtn {
+  background-color: #0096bf;
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.apptable-filterBtn:hover {
+  background-color: #013464;
+}
+
+.apptable-createBtn, .apptable-filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}

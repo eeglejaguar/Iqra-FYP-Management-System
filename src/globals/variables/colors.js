@@ -1,0 +1,1 @@
+export const gradientColor = "linear-gradient(to right, #013464, #0096BF)"

@@ -1,0 +1,135 @@
+/* Floating Icon */
+.inbox-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 48px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a3c2d, #1b7a5a);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  z-index: 2001;
+}
+
+/* Overlay */
+.inbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1999;
+}
+
+/* Panel */
+.inbox-panel {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 380px;
+  height: 100vh;
+  background: #f6f8f5;
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.25);
+  transition: right 0.35s ease;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.inbox-panel.open {
+  right: 0;
+}
+
+/* Header */
+.inbox-header {
+  padding: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+.inbox-header button {
+  background-color: #ffffff;
+  color: black;
+}
+
+/* List */
+.inbox-list {
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* Mail Item */
+.mail-item {
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mail-item:hover {
+  background: #f1f5f2;
+  transform: translateY(-1px);
+}
+
+.mail-sender {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.mail-preview {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.inbox-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inbox-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.inbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+.mail-datetime {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mail-time,
+.mail-date {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.invoice-link {
+  font-weight: 600;
+  text-decoration: underline;
+  color: #1677ff;
+  cursor: pointer;
+}
+
+.invoice-link:hover {
+  color: #0958d9;
+}

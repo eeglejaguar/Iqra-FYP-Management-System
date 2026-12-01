@@ -1,0 +1,165 @@
+/* settings.css */
+
+/* Container for the entire settings page */
+.settings-container {
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* Title of the Settings Page */
+/* Account Settings Heading - Aligned to Left and Smaller Font Size */
+h2 {
+  color: #186020; /* Green theme color */
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem; /* Smaller font size */
+  font-weight: bold;
+  text-align: left; /* Align the header to the left */
+}
+
+/* Grid Layout for Settings */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-areas:
+    "header header"
+    "profile transactions";
+  gap: 1.5rem;
+}
+
+/* Grid Areas for layout */
+.settings-header {
+  grid-area: header;
+}
+
+.settings-profile {
+  grid-area: profile;
+}
+
+.settings-transactions {
+  grid-area: transactions;
+}
+
+/* Card Styling */
+.settings-card {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Profile Header Styling with Green Gradient */
+.profile-header {
+  background: linear-gradient(135deg, #186020, #5aae6e, #84b18e, #186020);
+  background-size: 300% 300%;
+  color: #fff;
+  border-radius: 12px;
+  transition:
+    background-position 0.8s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  padding: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.profile-header .profile-header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.profile-header:hover {
+  background-position: 100% 50%;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgb(255, 255, 255);
+  transform: scale(1.05);
+}
+
+.profile-header .profile-header-content p {
+  color: #fff; /* Set the role text color to white */
+}
+
+/* Profile Information Section */
+.settings-profile {
+  background-color: #f9f9f9; /* Light grey background */
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.settings-profile .ant-descriptions-item {
+  color: #333;
+}
+
+.settings-profile .ant-descriptions-item-label {
+  font-weight: 600;
+  color: #186020; /* Dark green color */
+}
+
+/* Edit Fields Styling */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.settings-container input,
+.settings-container .ant-input,
+.settings-container .ant-input-password {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 5px;
+  transition: border 0.3s ease;
+}
+
+input:focus,
+.ant-input:focus,
+.ant-input-password:focus {
+  border-color: #186020; /* Green border on focus */
+}
+
+/* Button Styling */
+.settings-container button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.125rem;
+  color: white;
+  background-color: #186020; /* Green button */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #288d40; /* Slightly darker green */
+}
+
+/* Success/Error Message */
+p {
+  text-align: center;
+  font-size: 1rem;
+  color: green;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "profile"
+      "transactions";
+  }
+}

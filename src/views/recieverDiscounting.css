@@ -1,0 +1,253 @@
+.rd-page {
+  width: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  background: transparent;
+}
+
+.rd-title {
+  text-align: left;
+  font-size: 20px;
+  font-weight: 550;
+  margin-bottom: 20px;
+  /* color: #0a4027; */
+}
+
+.rd-mail-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e4e8e6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.rd-mail-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.rd-mail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  cursor: pointer;
+}
+
+.rd-mail-header strong {
+  font-size: 15px;
+  color: #0a4027;
+}
+
+.rd-preview {
+  font-size: 13px;
+  color: #6b6f6d;
+
+  margin-top: 2px;
+  margin-bottom: 0; /* 🔥 THIS fixes the gap */
+
+  line-height: 1.3;
+
+  max-width: 700px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rd-arrow {
+  font-size: 14px;
+  color: #15804f;
+}
+
+.rd-mail-body {
+  padding: 18px;
+  border-top: 1px solid #eef1ef;
+  /* background: #fbfcfb; */
+}
+
+.rd-inbox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rd-message {
+  font-size: 14px;
+  color: #2f2f2f;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.rd-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a4027;
+  margin-bottom: 6px;
+}
+
+.rd-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccd6d1;
+  font-size: 14px;
+  font-style: normal;
+  outline: none;
+  color: black;
+  background: #ffffff;
+}
+
+.rd-input:focus {
+  border-color: #15804f;
+  box-shadow: 0 0 0 2px rgba(21, 128, 79, 0.15);
+}
+
+.rd-textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.rd-textarea {
+  height: 80px;
+}
+
+.rd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.rd-btn {
+  padding: 8px 18px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.rd-btn:hover {
+  transform: translateY(-1px);
+}
+
+.rd-btn-confirm {
+  background: linear-gradient(to right, #0a4027, #15804f);
+  color: #ffffff;
+}
+
+.rd-btn-reject {
+  background: linear-gradient(to right, #880f02, #e74c3c);
+
+  color: #ffffff;
+}
+
+.rd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MODAL */
+.rd-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.rd-modal {
+  background: #ffffff;
+  padding: 22px;
+  width: 360px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.rd-modal p {
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: #2f2f2f;
+}
+.rd-textarea {
+  width: 100%;
+  height: 90px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccd6d1;
+  resize: none;
+  background-color: #ffffff;
+  color: #1f2d27;
+  outline: none;
+}
+
+.rd-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* WRAPPER handles animation */
+.rd-mail-body-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.5s ease,
+    opacity 0.35s ease;
+}
+
+/* OPEN STATE */
+.rd-mail-body-wrapper.open {
+  max-height: 600px; /* enough for content */
+  opacity: 1;
+}
+.rd-arrow {
+  transition: transform 0.5s ease;
+}
+
+.rd-mail-card.expanded .rd-arrow {
+  transform: rotate(180deg);
+}
+.rd-mail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rd-mail-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.rd-mail-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rd-date {
+  font-size: 12px;
+  color: #8a8f8c;
+  white-space: nowrap;
+}
+
+.rd-btn-invoice {
+  background: #eef2ff;
+  color: #1e3a8a;
+  border: 1px solid #c7d2fe;
+  margin-bottom: 12px;
+}
+
+.rd-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}

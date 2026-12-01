@@ -1,0 +1,89 @@
+.criteria-wrapper {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(1, 52, 100, 0.15);
+}
+
+.criteria-title {
+  text-align: center;
+  color: #0c3b68;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.criteria-table-container {
+  overflow-x: auto;
+}
+
+.criteria-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.criteria-header th {
+  padding: 14px;
+  font-size: 14px;
+  text-align: center;
+  color: white;
+}
+
+.criteria-header.gradient {
+  background: linear-gradient(90deg, #013464, #0096bf);
+}
+
+.criteria-header.simple {
+  background: #013464;
+}
+
+.criteria-table td {
+  padding: 14px;
+  text-align: center;
+  background: white;
+  border-bottom: 8px solid #f4f6fb;
+  font-weight: 500;
+  color: #444;
+}
+
+.criteria-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #0c3b68;
+}
+
+.criteria-actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #0096bf, #013464);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+}
+
+.outline-btn {
+  background: white;
+  border: 2px solid #0096bf;
+  color: #0096bf;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.outline-btn:hover {
+  background: #0096bf;
+  color: white;
+}

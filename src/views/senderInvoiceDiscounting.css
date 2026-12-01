@@ -1,0 +1,30 @@
+.attachment-upload .ant-upload-list-item-name {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+
+.attachment-upload .ant-upload-list-item{
+    width: 200px;
+}
+
+.custom-steps .ant-steps-item-title {
+  font-size: 13px !important;
+}
+
+.custom-steps .ant-steps-item-description {
+  font-size: 11px !important;
+}
+
+.custom-steps .ant-steps-item-icon {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 12px !important;
+  line-height: 24px !important;
+}
+
+.custom-steps .ant-steps-icon {
+  font-size: 12px !important;
+}
