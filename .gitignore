@@ -1,9 +1,19 @@
+# dependencies & builds
 node_modules
 .next
 out
 build
 *.log
+
+# secrets — commit only the *.example files
+.env
 .env*.local
+
+# uploaded files (backend/uploads keeps only .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# editors / OS
 .DS_Store
 .vscode/*
 !.vscode/extensions.json

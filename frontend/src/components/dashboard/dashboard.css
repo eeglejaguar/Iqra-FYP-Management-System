@@ -1,0 +1,457 @@
+.dashboard-page {
+  height: 100%;
+  width: 100%;
+}
+
+/* SUMMARY STRIP */
+.summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    linear-gradient(rgba(1, 52, 100, 0.527), rgba(0, 150, 191, 0.527)),
+    url("../../assets/iu_bg.jpg");
+  background-size: auto;
+  background-position: left;
+  height: 130px;
+  border-radius: 14px;
+  padding: 1.2rem 2rem;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 130px;
+  padding: 0 2rem;
+  border-radius: 18px;
+
+  /* The photo is sized so the whole "IQRA UNIVERSITY" sign fits in this
+     short strip (280% = 2.8x the strip's height) and pinned to the right corner,
+     clear of the numbers.
+     The gradient is measured from the right edge: light over the sign,
+     solid navy by 484px (the photo's width), so the left side is plain navy
+     and there's no visible edge. */
+  background:
+    linear-gradient(to left, rgba(1, 40, 80, 0.25) 0px, rgba(1, 40, 80, 0.7) 300px, #012850 484px),
+    url("../../assets/bg_cover.jfif") right 69% / auto 280% no-repeat,
+    #012850;
+
+  color: #ffffff;
+}
+
+/* LEFT-SIDE FILL: blurred campus photo + dot texture.
+   Both layers fade out towards the right so the sharp sign photo there
+   stays clear. Tweak opacity / blur to taste. */
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Blurred, tinted copy of the second campus photo */
+.summary-card::before {
+  content: "";
+  position: absolute;
+  inset: -20px; /* bleed past the edges so the blur has no soft border */
+  background: url("../../assets/iqra_bg.jfif") left 12% / cover no-repeat; /* 12% = sky, flag and trees, above the sign */
+  filter: blur(5px) saturate(0.8);
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 65%);
+  mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 65%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Fine dot texture + soft light glow behind "Total Leads" */
+.summary-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 50%, rgba(0, 150, 191, 0.35), transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1.2px) 0 0 / 14px 14px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 70%);
+  mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep the numbers and divider above the decorative layers */
+.summary-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* EACH BLOCK */
+.summary-item {
+  flex: 1;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* ⬅ horizontal center */
+  justify-content: center;
+  /* ⬅ vertical center */
+
+  text-align: center;
+}
+
+/* TEXT */
+.summary-item .label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.summary-item .value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* DIVIDER LINE */
+.divider {
+  width: 2px;
+  height: 65%;
+  /* ⬅ bigger height */
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.summary-item span {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.summary-item strong {
+  font-size: 1.1rem;
+  margin-top: 0.3rem;
+}
+
+.summary-divider {
+  width: 2px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.555);
+}
+
+/* GRID */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 20px;
+}
+
+/* CHART CARD */
+.chart-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.chart-card h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+/* PLACEHOLDER CHART */
+.chart-placeholder {
+  height: 220px;
+  border-radius: 10px;
+  background: linear-gradient(
+    to bottom,
+     rgba(0, 150, 191, 0.527),
+    rgba(1, 52, 100, 0.527)
+  );
+}
+
+/* LAST CARD FULL WIDTH */
+/* .dashboard-grid .chart-card:last-child {
+  grid-column: span 2;
+} */
+
+.chart-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.chart-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+/* .dashboard-grid > :last-child {
+  justify-self: center;
+  width: 100%;
+  max-width: calc(50% - 12px);
+} */
+
+.chart-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* dashboard notifications */
+.notifications {
+  height: 370px;
+  padding: 1rem;
+  border-radius: 18px;
+  /* background: #0a4027a1; */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.342);
+}
+.mail-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e6e6e6;
+  cursor: pointer;
+
+  transition: all 0.25s ease-in-out;
+}
+
+.mail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.12);
+  border: 1px solid #0096BF;
+  background: #f9fff9;
+}
+
+.mail-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e9f8ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.mail-left {
+  flex: 1;
+}
+
+.mail-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.mail-preview {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mail-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.mail-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #222;
+}
+
+.mail-duration {
+  font-size: 11px;
+  color: #888;
+}
+
+.mail-dot {
+  width: 10px;
+  height: 10px;
+  background: #0096BF;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.no-notifications {
+  text-align: center;
+  padding: 25px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  border: 1px dashed #ccc;
+  color: #666;
+}
+
+.no-notifications h6 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.no-notifications p {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid > :last-child {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.recharts-line path {
+  filter: drop-shadow(0 2px 6px rgba(0, 150, 191, 0.527));
+}
+
+/* =========================
+   DONUT CHARTS
+========================= */
+.donut-body {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.donut-wrap {
+  position: relative;
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.donut-wrap .recharts-sector {
+  transition: opacity 0.2s ease;
+}
+.donut-wrap .recharts-pie:hover .recharts-sector {
+  opacity: 0.85;
+}
+.donut-wrap .recharts-pie .recharts-sector:hover {
+  opacity: 1;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-center-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #013464;
+}
+
+.donut-center-label {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.donut-legend {
+  flex: 1 1 45%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(1, 52, 100, 0.04);
+  font-size: 0.85rem;
+  color: #1f2937;
+}
+
+.donut-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.donut-legend-name {
+  flex: 1;
+}
+
+.donut-legend-value {
+  font-weight: 600;
+  color: #013464;
+}
+
+.donut-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  font-size: 0.8rem;
+}
+
+.donut-tooltip-name {
+  color: #6b7280;
+}
+
+.donut-tooltip-value {
+  font-weight: 600;
+  color: #013464;
+}
+
+.donut-tooltip-value small {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+@media (max-width: 1200px) and (min-width: 901px), (max-width: 520px) {
+  .donut-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}

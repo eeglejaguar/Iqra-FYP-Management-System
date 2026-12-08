@@ -1,0 +1,159 @@
+/* Registration reuses login.css (glass card, floating fields, role pill).
+   These rules only add what the longer form needs. */
+
+.register-page {
+  height: auto;
+  min-height: 100vh;
+  padding-top: 32px;
+  padding-bottom: 56px;
+  overflow-y: auto;
+}
+
+.login-card.register-card {
+  width: 540px;
+  padding: 26px 36px 30px;
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.register-logo {
+  height: 64px;
+}
+
+.login-card .register-header h1 {
+  margin: 0 0 2px;
+  text-align: left;
+  font-size: 1.7rem;
+}
+
+.login-card .register-header span {
+  text-align: left;
+  margin: 0;
+}
+
+.login-card .register-note {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 150, 191, 0.18);
+  border: 1px solid rgba(0, 150, 191, 0.45);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- profile picture ---------- */
+.avatar-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+.login-card .login-form .avatar-picker input {
+  display: none;
+}
+
+.avatar-circle {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08) center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.avatar-picker:hover .avatar-circle {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.login-card .avatar-picker .avatar-text {
+  display: inline;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- two-column field grid ---------- */
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 22px;
+}
+
+.register-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* password eye inside the grid */
+.login-card .register-grid .password-field .eye {
+  position: absolute;
+  right: 0;
+  top: 65%;
+  transform: translateY(-50%);
+  margin: 0;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+/* ---------- selects that look like the underlined inputs ---------- */
+.login-card .select-field select {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 39px;
+  padding: 6px 18px 6px 0;
+  margin-top: 6px;
+  border-bottom: 1.2px solid rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  color: #ffffff;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
+    no-repeat right 2px center;
+}
+
+.login-card .select-field select option {
+  color: #013464;
+}
+
+.select-field:hover label,
+.select-field select:focus + label,
+.select-field select.has-value + label {
+  top: -14px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.login-card .register-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 768px) {
+  .login-card.register-card {
+    width: 92%;
+    padding: 26px 22px;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+}
